@@ -1,0 +1,128 @@
+{
+  "debug": false,
+  "gameInfos": [
+    {
+      "$id": "1",
+      "ExecuteName": "Wof.exe",
+      "GameId": "MJSG",
+      "StartupDir": "",
+      "Title": "名将三国",
+      "UrlCustomerService": "https://kefu.ruiwoo.cn/wof/wof.html",
+      "UrlForum": "http://wof.ruiwoo.cn/Wof/reg/Retrieve.jsp",
+      "UrlGameDownload": "http://wofplay.com/gameLib/getGameLibList.action",
+      "UrlNews": "http://wofplay.com/Wof/shell/newshell.jsp  ",
+      "UrlOfficialSite": "http://wofplay.com",
+      "UrlRecharge": "http://pay.ruiwoo.cn/wof/showPcPage.action",
+      "UrlRegister": "http://wofplay.com/Wof/registered/Registered.jsp",
+      "gameId": "MJSG"
+    },
+    {
+      "$id": "1",
+      "ExecuteName": "Wof.exe",
+      "GameId": "MJGG",
+      "StartupDir": "",
+      "Title": "名将正式测",
+      "UrlCustomerService": "",
+      "UrlForum": "",
+      "UrlGameDownload": "",
+      "UrlNews": "",
+      "UrlOfficialSite": "",
+      "UrlRecharge": "",
+      "UrlRegister": "",
+      "gameId": "MJGG"
+    }
+  ],
+  "gameListInfo": {
+    "errorCode": 0,
+    "errorInfo": "successful",
+    "gameListInfo": [
+      {
+        "$id": "1",
+        "BlockGroupTitle": "名将三国",
+        "BlockListInfo": [
+          {
+            "$id": "2",
+            "BlockTitle": "浴火重生",
+            "GateListInfo": [
+              {
+                "$id": "3",
+                "Ip": "127.0.0.1",
+                "Port": 7753,
+                "Status": "unhindered",
+                "Title": "浴火重生"
+              }
+            ],
+            "ServerID": "1",
+            "SortWeight": 0,
+            "Status": "unhindered",
+            "Version": "2.0.249.1"
+          },
+          {
+            "$id": "4",
+            "BlockTitle": "桃园结义",
+            "GateListInfo": [
+              {
+                "$id": "5",
+                "Ip": "127.0.0.1",
+                "Port": 7753,
+                "Status": "unhindered",
+                "Title": "桃园结义"
+              }
+            ],
+            "ServerID": "2",
+            "SortWeight": 0,
+            "Status": "unhindered",
+            "Version": "2.0.249.1"
+          },
+          {
+            "$id": "6",
+            "BlockTitle": "群雄逐鹿",
+            "GateListInfo": [
+              {
+                "$id": "7",
+                "Ip": "127.0.0.1",
+                "Port": 7753,
+                "Status": "unhindered",
+                "Title": "群雄逐鹿"
+              }
+            ],
+            "ServerID": "3",
+            "SortWeight": 0,
+            "Status": "unhindered",
+            "Version": "2.0.249.1"
+          }
+        ],
+        "ExecuteName": "Wof.exe",
+        "GameId": "MJSG",
+        "StartupDir": "./"
+      },
+      {
+        "$id": "8",
+        "BlockGroupTitle": "名将正式测",
+        "BlockListInfo": [
+          {
+            "$id": "9",
+            "BlockTitle": "名将正式测",
+            "GateListInfo": [
+              {
+                "$id": "10",
+                "Ip": "121.37.155.130",
+                "Port": 7753,
+                "Status": "recommend",
+                "Title": "名将正式测"
+              }
+            ],
+            "ServerID": "2",
+            "SortWeight": 0,
+            "Status": "maintain",
+            "Version": "1.0.0.53"
+          }
+        ],
+        "ExecuteName": "Wof.exe",
+        "GameId": "MJGG",
+        "StartupDir": ""
+      }
+    ]
+  },
+  "loglevel": 0
+}

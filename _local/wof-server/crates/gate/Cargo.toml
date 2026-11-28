@@ -1,0 +1,16 @@
+[package]
+name = "gate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bytes.workspace = true
+codec.workspace = true
+futures-util.workspace = true
+proto.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true

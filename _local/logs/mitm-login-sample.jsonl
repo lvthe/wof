@@ -1,0 +1,31 @@
+{"kind": "start", "real_gate": "124.71.129.159:7753", "real_shell": "wofshell.ruiwoo.cn:8101", "t": "17:29:53.282"}
+{"kind": "listen", "addr": "127.0.0.1:7753", "t": "17:29:53.287"}
+{"kind": "listen", "addr": "127.0.0.1:8101", "t": "17:29:53.287"}
+{"kind": "listen", "addr": "127.0.0.1:7754", "t": "17:29:53.287"}
+{"kind": "accept", "addr": "127.0.0.1:8101", "peer": "('127.0.0.1', 64909)", "t": "17:30:10.744"}
+{"kind": "http-req", "method": "POST", "path": "/welcome", "len": 0, "body": "", "t": "17:30:10.760"}
+{"kind": "welcome-rewrite", "server": "浴火重生", "old": "124.71.129.159:7753", "t": "17:30:11.316"}
+{"kind": "welcome-rewrite", "server": "桃园结义", "old": "124.71.129.159:7753", "t": "17:30:11.316"}
+{"kind": "welcome-rewrite", "server": "群雄逐鹿", "old": "124.71.129.159:7753", "t": "17:30:11.316"}
+{"kind": "welcome-rewrite", "server": "名将正式测", "old": "121.37.155.130:7753", "t": "17:30:11.316"}
+{"kind": "http-resp", "path": "/welcome", "status": 200, "len": 2148, "body": "{\"debug\": false, \"gameInfos\": [{\"$id\": \"1\", \"ExecuteName\": \"Wof.exe\", \"GameId\": \"MJSG\", \"StartupDir\": \"\", \"Title\": \"åå°ä¸å½\", \"UrlCustomerService\": \"https://kefu.ruiwoo.cn/wof/wof.html\", \"UrlForum\": \"http://wof.ruiwoo.cn/Wof/reg/Retrieve.jsp\", \"UrlGameDownload\": \"http://wofplay.com/gameLib/getG", "t": "17:30:11.316"}
+{"kind": "accept", "addr": "127.0.0.1:8101", "peer": "('127.0.0.1', 58856)", "t": "17:30:24.967"}
+{"kind": "http-req", "method": "POST", "path": "/loginWithCardNo", "len": 90, "body": "captcha=1&cardNo=cs1&idkey=1&pwdhash=<REDACTED>&username=<ACCOUNT>", "t": "17:30:24.981"}
+{"kind": "http-resp", "path": "/loginWithCardNo", "status": 200, "len": 1230, "body": "{\"errorCode\":0,\"errorInfo\":\"successful\",\"gameListInfo\":[{\"$id\":\"1\",\"BlockGroupTitle\":\"åå°ä¸å½\",\"BlockListInfo\":[{\"$id\":\"2\",\"BlockTitle\":\"æµ´ç«éç\",\"GateListInfo\":[{\"$id\":\"3\",\"Ip\":\"124.71.129.159\",\"Port\":7753,\"Status\":\"maintain\",\"Title\":\"æµ´ç«éç\"}],\"ServerID\":\"1\",\"SortWeight\":0,\"Status\"", "t": "17:30:25.421"}
+{"kind": "accept", "addr": "127.0.0.1:7753", "peer": "('127.0.0.1', 53526)", "t": "17:31:14.771"}
+{"kind": "connect", "to": "124.71.129.159:7753", "t": "17:31:15.210"}
+{"kind": "frame", "dir": "c2s", "op": 8, "len": 24, "hex": "1800080072AD9C0F101410C7101410C7101410C7101410C7", "t": "17:31:15.211"}
+{"kind": "key", "dir": "c2s", "hex": "72AD9C0F101410C7101410C718000800", "t": "17:31:15.211"}
+{"kind": "frame", "dir": "s2c", "op": 8, "len": 24, "hex": "180008000200D61440252701000028016C662C0C01010180", "t": "17:31:15.590"}
+{"kind": "frame", "dir": "c2s", "op": 7, "len": 71, "hex": "<REDACTED_LOGIN_FRAME>", "t": "17:31:15.590"}
+{"kind": "msg", "dir": "c2s", "type": 51886, "size": 47453, "hex": "5DB9AECA45B3990069777BB305C6F16104DDEFF8393562313D2129A25D98F56E00D8EAAD616465373E2221A20FC9AC3D62B98CC800000000081418C76AAD9C", "t": "17:31:15.590"}
+{"kind": "frame", "dir": "s2c", "op": 7, "len": 12, "hex": "0C000700140008000600D016", "t": "17:31:15.607"}
+{"kind": "msg", "dir": "s2c", "type": 518, "size": 4, "valid": true, "hex": "04000602", "t": "17:31:15.608"}
+{"kind": "frame", "dir": "s2c", "op": 7, "len": 25, "hex": "19000700B6000A031705DE19492E310C79A03C7B18010A0301", "t": "17:31:16.862"}
+{"kind": "msg", "dir": "s2c", "type": 514, "size": 17, "valid": false, "hex": "110002020100000075AD0A6B0000000007", "t": "17:31:16.863"}
+{"kind": "frame", "dir": "s2c", "op": 7, "len": 192, "hex": "C0000700C0080C06B20AE72050373B17181A441F18020C060A0AE22250373B17181A441F18020C060A0AE22250373B17181A441F18E3F9030A0AE22250373B17181A441F18020C060A0AE22250373B17181A441F18020C060A0AE22240103B17181A441F18020C060A0AE222F0B13A1718D0DE2418C8963DE209E2221075341718D0DE24190308020E0EE62654333B131C1E401B1C0608020A0EE62650373B17181A640D18020C060A0AE22251373B17181A441F18020C060A0AE22050373B17", "t": "17:31:16.863"}
+{"kind": "msg", "dir": "s2c", "type": 15163, "size": 4020, "valid": false, "hex": "B40F3B3B18190A1B1417720F000306050C0F3E3918190A1B1417720F000306050C0F3E3918190A1B1417720F00E2F3000C0F3E3918190A1B1417720F000306050C0F3E3918190A1B1417720F000306050C0F3E39083E0A1B1417720F000306050C0F3E39B89F0B1B14DDE83400C99C3EE40C3E39585B051B14DDE83401020201080B3A3D1C1D0A1F1013760B040702010C0B3A3D18190A1B1417521D000306050C0F3E3919190A1B1417720F000306050C0F3E3B18190A1B", "t": "17:31:16.863"}
+{"kind": "frame", "dir": "c2s", "op": 7, "len": 13, "hex": "0D00070016010A0373B2A51400", "t": "17:31:16.916"}
+{"kind": "msg", "dir": "c2s", "type": 50879, "size": 44907, "hex": "6BAFBFC61C", "t": "17:31:16.916"}
+{"kind": "frame", "dir": "s2c", "op": 7, "len": 26, "hex": "1A000700C5000E091C0FE02B9A3645225861CCB23B020E094511", "t": "17:31:17.346"}
+{"kind": "msg", "dir": "s2c", "type": 12348, "size": 2586, "valid": false, "hex": "1A0A3C30D218742E546CFAA22303040A4314", "t": "17:31:17.347"}

@@ -1,0 +1,89 @@
+# protocol.spec.yaml — nguồn sự thật của wire format WOF (MJSG)
+#
+# Chỉ ghi những gì ĐÃ ĐO ĐƯỢC. Mọi thứ suy đoán đánh dấu confidence: guess.
+# Sinh struct Rust từ file này; không sửa tay struct trong crates/proto.
+
+meta:
+  game: MJSG
+  client_version: 2.0.249.1
+  client_date: 2026-11-28
+  server_language: rust
+  transport: TCP, server speaks first
+
+frame:
+  header:
+    - { name: len, type: u16le, note: "tính CẢ header 4 byte" }
+    - { name: op,  type: u16le }
+  payload: "len - 4 byte"
+  max_len: 65535
+  confidence: verified
+
+# ---------------------------------------------------------------- shell (HTTP)
+shell_http:
+  launcher_request:
+    method: POST
+    content_type: application/x-www-form-urlencoded
+    note: "request-line dùng URL tuyệt đối, body rỗng với /welcome"
+  endpoints:
+    - { path: /welcome,           body: "", confidence: verified }
+    - { path: /loginWithCardNo,   confidence: verified }
+    - { path: /version,           confidence: guess, note: "chưa capture được từ launcher" }
+  login_body:
+    example: "captcha=1&cardNo=cs1&idkey=1&pwdhash=a0bd0e5fa2ae5ca67a5cb3c4ef16ca78&username=admin"
+    fields:
+      - { name: captcha,  type: string, note: "người dùng nhập; server ta trả captchKey=dev" }
+      - { name: cardNo,   type: string }
+      - { name: idkey,    type: string }
+      - { name: pwdhash,  type: string, note: "hex 32 — MD5 của gì đó chưa rõ" }
+      - { name: username, type: string }
+  login_ok_response:
+    example: '{"errorCode":0,"errorInfo":"","token":"dev-token"}'
+    confidence: guess          # ta tự định nghĩa; launcher chấp nhận và chạy game
+
+# ---------------------------------------------------------------- gate (TCP)
+opcodes:
+  - { value: 0x0008, name: S2C_HELLO,      direction: s2c, confidence: verified }
+  - { value: 0x0008, name: C2S_HELLO_ACK,  direction: c2s, confidence: verified }
+  - { value: 0x0007, name: C2S_LOGIN,      direction: c2s, confidence: guess }
+  - { value: 0x0007, name: S2C_LOGIN_REPLY, direction: s2c, confidence: verified,
+      note: "12B: payload 140008000400XXXX, 2 byte cuối đổi mỗi phiên (FB2A / 2900)" }
+  - { value: 0x000F, name: C2S_000F,       direction: c2s, confidence: verified,
+      note: "6B: 070000000100 — chỉ xuất hiện SAU KHI gate trả lời op 0x0007. Reply rỗng (0B) không làm client đi tiếp; client chờ ~27s rồi tự ngắt" }
+  - { value: 0x0001, name: UNKNOWN_0001,   direction: c2s, confidence: guess }
+
+hello:
+  when: "gate gửi ngay sau accept"
+  status: dynamic
+  fixed: { len: 0x0018, op: 0x0008, bytes_4_5: "02 00", bytes_17_19: "00 00 00" }
+  samples:
+    - "1800080002007e606ccee00c0000000001000000f394504e"
+    - "180008000200eb0c0000000070d528010000000001010100"
+    - "180008000200915E0000000070D528010000000001010100"
+  ascii_variant:
+    hex: "18000800020064783139332e3139393a38303935 00010100"
+    note: "chỉ gặp 1 lần; nghi trạng thái maintain/redirect"
+
+captured_session_2026_11_28:
+  client: Wof_x64.exe (64-bit), do launcher khởi chạy
+  connect: 11:36:16, 127.0.0.1:7753
+  c2s:
+    - { chunk: 95,  note: "2 frame: op 0x0008 (24B) + op 0x0007 (71B)" }
+    - { chunk: 615, note: "1 frame op 0x0007, payload 611B" }
+  sample_c2s_hello_payload: "405A6C10303000A2303000A2303000A2303000A2"
+  sample_c2s_0007_67B: "730408007F5A4E12758399A2635572D47D720800405A6C10303000A2303000A218000800405A6C10303000A2303000A218000800405A6C10303000A2303000A2180000"
+  result: "client treo chờ response — gate dummy không trả lời op 0x0007"
+
+payload_encryption:
+  status: suspected
+  evidence:
+    - "không có ASCII của username/cardNo/token trong payload op 0x0007"
+    - "payload 611B: 29/38 block 16B giống hệt, byte trùng ở period 16 = 75%"
+    - "block lặp 18010A03445F721738390AAD3C3D0EB1 KHÔNG xuất hiện trong SGDataFile/*.dat"
+  hypothesis: "ECB block cipher, header (len/op) để plaintext"
+  next: "differential capture (đổi username) hoặc Frida hook để lấy plaintext/key"
+
+open_questions:
+  - "Client có kiểm tra các byte biến đổi của hello không?"
+  - "Nghĩa của op 0x0007 (login?) và các field bên trong"
+  - "Payload bị mã hoá bằng thuật toán/key nào"
+  - "Server trả lời op 0x0007 bằng gì"

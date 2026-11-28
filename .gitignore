@@ -1,0 +1,22 @@
+# Rust build
+_local/wof-server/target/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets / personal
+_local/info/
+_local/logs/mitm-*.jsonl
+_local/logs/*.txt
+_local/logs/*.log
+_local/logs/*.png
+
+# Big binaries / dumps
+_local/dump/*.bin
+*.exe
+*.pdb
+
+# OS
+Thumbs.db
+desktop.ini

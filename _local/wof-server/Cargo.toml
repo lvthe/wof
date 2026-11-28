@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/proto",
+    "crates/codec",
+    "crates/gate",
+    "crates/shell",
+    "crates/world",
+    "crates/data",
+    "crates/persist",
+    "crates/probe",
+    "crates/proxy",
+    "crates/server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+
+[workspace.dependencies]
+anyhow = "1"
+axum = "0.8"
+bytes = "1"
+futures-util = { version = "0.3", features = ["sink"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "signal"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# internal crates
+proto = { path = "crates/proto" }
+codec = { path = "crates/codec" }
+gate = { path = "crates/gate" }
+shell = { path = "crates/shell" }
+
+[profile.release]
+lto = "thin"
